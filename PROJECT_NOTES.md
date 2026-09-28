@@ -1,6 +1,6 @@
 # Project Notes — Md. Danish's Portfolio
 
-Working log so any future session can pick up with full context. Last updated: 2026-08-25.
+Working log so any future session can pick up with full context. Last updated: 2026-09-27.
 
 ---
 
@@ -27,28 +27,30 @@ npm run build    # static export-style prerender; must stay green
 
 ---
 
-## 2. Design system — "Gradient Candy"
+## 2. Design system — "Ultraviolet Neon" (LOCKED: Variant A + brighter Variant-C terminal)
 
-All tokens are CSS variables in `app/globals.css` (`:root`) and surfaced as Tailwind utilities in `tailwind.config.ts`. **To re-theme, edit the `:root` block only.**
+Single source of truth is `PALETTE.md`, implemented in `app/globals.css` (`:root`) and surfaced as Tailwind utilities in `tailwind.config.ts`. **To re-theme, edit the `:root` block only.**
 
-| token | value | use |
-|---|---|---|
-| `--bg` | `#fff6f6` | page background (soft white) |
-| `--surface` | `#ffffff` | cards |
-| `--ink` / `--ink-2` / `--ink-3` | `#2b1b3d` / `#6b5b7b` / `#9a8caa` | text (dark→muted) |
-| `--accent` / `--accent-bright` | `#ff4e9b` / `#ff6b6b` | primary pink / coral |
-| `--accent-2` / `--accent-2-bright` | `#845ec2` / `#9a78d6` | purple |
-| `--accent-3` | `#ffb347` | warm/yellow (notebook highlighter, ML stack) |
-| `--candy` | `linear-gradient(135deg,#ff6b6b,#ff4e9b,#845ec2)` | signature gradient |
-| `--term-bg` / `--term-line` | `#17121f` / `#2e2440` | terminal/dark surfaces |
+| token | light | dark | use |
+|---|---|---|---|
+| `--bg` | `#FFFFFF` | `#150A2E` | page background (dark = neon-tinted night) |
+| `--surface` | `#F8F7FF` | `#1E0F42` | cards |
+| `--ink` / `--ink-2` / `--ink-3` | `#1A1033` / `#4C3F73` / `#6F6394` | `#F1EAFE` / `#BCAEE3` / `#8A7BB8` | text (dark→muted) |
+| `--accent` / `--accent-bright` | `#7C3AED` / `#6D28D9` | `#C084FC` / `#E9D5FF` | ultraviolet identity + CTAs |
+| `--accent-2` / `--accent-2-bright` | `#C084FC` / `#A855F7` | `#E9D5FF` / `#E9D5FF` | neon lilac: live systems + data |
+| `--accent-3` | `#B45309` | `#FBBF24` | signal amber: warnings + notebook highlighter only |
+| `--candy` | `linear-gradient(135deg,#7C3AED,#C084FC)` | same | signature ramp: primary CTA + laptop home only |
+| `--term-bg` / `--term-line` | `#1E0E44` / `#6D28D9` | `#1E0E44` / `#7C3AED` | terminal is always dark glass (Variant C) |
 
-Utilities added: `.bg-candy`, `.text-candy` (gradient text via background-clip), `.border-candy`.
+Utilities: `.bg-candy` (ramp bg, CTA/home only), `.text-candy` (solid accent text — never gradient text), `.k-glass` / `.k-aurora` / `.k-gradient-text` aliases.
 
-**Fonts (next/font/google):** JetBrains Mono → `--font-mono` (labels/eyebrows/UI), Caveat → `--font-hand` (notebook handwriting). Body/display = system stack. Tailwind families: `font-sans`, `font-mono`, `font-hand`.
+**Fonts (next/font/google):** Inter → `--font-sans` (all prose/headings/UI), JetBrains Mono → `--font-mono` (notation only: code, symbols, mono labels), Caveat → `--font-hand` (notebook handwriting). Never swap Inter/mono roles.
 
-**Section eyebrows:** mono 11px, uppercase, `.14em` tracking, ink-3, prefixed with a teal/accent `∿` tick. No 01/02/03 numbering.
+**Section eyebrows:** mono 12px, lowercase `~/name`, ink-3 with a soft-violet dot + `~/` prefix. No ALL-CAPS tracking, no centered ornament, no 01/02/03 numbering.
 
-> Note: The portfolio uses Gradient Candy styling and interactive components for maximum visual impact.
+**Banned hues:** no cyan/blue/green-phosphor/pink/nord anywhere except macOS traffic lights + cricket-ball reds. Verify with the grep in `PALETTE.md` (expect matches only in `globals.css` + `PALETTE.md`).
+
+> Note: the old "Gradient Candy" pink/purple/cyan system was fully replaced by Ultraviolet Neon in 2026-09 (see `git log`).
 
 ---
 
@@ -60,25 +62,27 @@ app/
   page.tsx            main page assembly + STACK/FACTS data + section markup
   globals.css         tokens, keyframes, utilities
 components/
-  Hero.tsx            hero: status pill, H1 (candy "signal"), lede, CTAs, Avatar3D
-  Avatar3D.tsx        articulated SVG avatar (rig animates via CSS), speech bubble
-  ScrollProgress.tsx  thin candy gradient scroll bar + glowing leading node (top of header)
+  Hero.tsx            hero: status pill, solid-ink H1, lede, CTAs, Avatar3D
+  Avatar3D.tsx        articulated SVG avatar (rig animates via CSS), speech bubble (plain text, no emoji)
+  ScrollProgress.tsx  solid violet bar + soft-violet live node (top of header)
   LaptopShowcase.tsx  the big interactive MacBook (see §4)
   CricketSix.tsx      scroll-driven straight-six animation (see §4)
   Notebook.tsx        spiral notebook, handwriting "field notes" (Daniel Sun inspired)
   PhoneMockup.tsx     realistic phone showing OpenHW Studio dashboard (About section)
-  ProjectCard.tsx     work card: gradient glyph tile, badge, chips, link
-  FeatureCard.tsx     Sleep Apnea featured card w/ dark "live inference" ECG demo panel
-  Section.tsx         section wrapper + Eyebrow; renders Divider at top
-  Divider.tsx         full-bleed candy gradient hairline + centered ∿ tick
+  ProjectCard.tsx     "use client" register card: monogram tile, full title, tag, chips; click opens floating readout dialog (description, why, id/demo/source registers, actions); dialog has Esc/backdrop close, scroll lock, focus return
+  Section.tsx         section wrapper + Eyebrow (`~/name`, lowercase); renders Divider at top
+  Divider.tsx         left-anchored dot + plain 1px line (no gradient, no centered ornament)
   Reveal.tsx          scroll reveal (IntersectionObserver, fail-safe)
-  Badge.tsx           pill badge variants: live | wash | warm | candy | muted
+  Badge.tsx           badge variants: live | wash | warm | candy | muted (all bordered, square-ish)
   Chip.tsx            mono tech chip
-  PulseDot.tsx        pulsing accen  Nav.tsx             sticky translucent nav, "Danish." brand
+  PulseDot.tsx        pulsing accent dot
+  Nav.tsx             sticky translucent nav, "Danish." brand
 Footer.tsx          © + real social links
+config/
+  portfolio.ts        PORTFOLIO_CONFIG: brand, socials, projects[] (single source of truth; monogram glyph, tag, chips, demo link, sourceUrl), terminal copy
 lib/
-  projects.ts         PROJECTS[] + PROJECTS_BY_ID  (single source of truth; has glyph, tag, callout)
-  signal.ts           buildEcgPath() — ECG path generator (used by FeatureCard demo panel)
+  projects.ts         PROJECTS[] + PROJECTS_BY_ID (re-export of config; terminal `ls`/`open` read this)
+  posts.ts            POSTS[] + POST_ACCENTS (ultraviolet cycle) + postMetadata()
 PROJECT_NOTES.md      this file
 README.md             short public readme
 ```
@@ -97,8 +101,8 @@ Chibi SVG of Danish (glasses, brown hair, plaid-gradient shirt). Grouped limbs a
 
 ### LaptopShowcase — the centerpiece
 A big MacBook whose lid opens (`rotateX` on scroll-in). The screen is an "OS" with three views via `view` state: `home | cli | project`, plus a `minimized` boolean.
-- **home:** bright candy "DanishOS · 4 things I've shipped", clickable project pills, "▶ Click to view projects".
-- **cli:** real terminal. Commands: `ls`/`projects` (lists projects, rows clickable), `open <id>` / `cat` / `know` (opens detail), `about|stack|contact` (scrolls), `whoami`, `help`, `clear`, `home`/`exit`. Hint comments shown.
+- **home:** signature-ramp "DanishOS · N projects — org flagship, emulator fleet & security" (count is dynamic via `PROJECTS.length`), scrollable monogram pills (`glyph · title`) that open the detail view, "▶ Click to view projects".
+- **cli:** real terminal. Commands: `ls`/`projects` (lists projects, rows clickable), `open <id>` / `cat` / `know` (opens detail), `about|stack|contact` (scrolls), `whoami`, `help`, `clear`, `home`/`exit`. Terminal themes are Ultraviolet only: `default | royal | palace | neon` (old `cyberpunk|matrix|nord` still work as aliases); `matrix` renders Violet Signal Rain. Hint comments shown.
 - **project:** detail window inside the laptop (badge, description, callout, chips, real link) with `← back` to cli.
 - **macOS traffic lights are functional:** red = close → home; yellow = minimize → returns to home with a "Terminal — click to restore" **dock** at the bottom; green decorative. Hover shows ×/– glyphs. (The old "⌂ home" text button was removed; red does it now.)
 - Reduced motion: lid starts open, still interactive.
@@ -155,7 +159,7 @@ Added 2026-07-02. Single source of truth is `lib/posts.ts` (`POSTS[]`).
    ```
 3. That's it — the index, nav pill, sorting (newest first), and per-post `<head>` metadata all follow from `lib/posts.ts`.
 
-Body typography lives in `globals.css` as `.prose-blog` (h2/h3, links, lists with purple markers, purple-wash inline code, dark `--term-bg` code blocks, accent blockquote border, yellow `mark`). `PostLayout` renders the back link, meta row, candy title, tag pills, prose container, and an email CTA footer; unknown slugs `notFound()`.
+Body typography lives in `globals.css` as `.prose-blog` (h2/h3, links, lists with violet markers, violet-wash inline code, dark `--term-bg` code blocks, accent blockquote border, signal-amber `mark`). `PostLayout` renders the back link, meta row, solid-accent title, tag pills, prose container, and an email CTA footer; unknown slugs `notFound()`.
 
 **`AuthFlowDiagram`** (`components/blog/AuthFlowDiagram.tsx`): a dependency-free stand-in for a Mermaid sequence diagram — a vertical numbered flow between actors, with per-hop `highlight: "danger" | "success"` (red/green wash + corner pill). Built from `div`/`span` **only** so `.prose-blog` element rules never touch it (any `p`/`ul`/`li`/`code` inside a post's prose *would* pick up prose styling). Pass `caption` + `steps: FlowStep[]`. Used by the first post to render the before/after OAuth flows.
 
@@ -198,10 +202,9 @@ There is **no test suite**; verify visually with headless Chrome via `playwright
 ---
 
 ## 8. Outstanding TODOs (marked in code)
-- Résumé PDF link — `app/page.tsx` (Contact, `href="#"`) and confirm.
-- Confirm the **~91%** figure in the Sleep Apnea callout — `lib/projects.ts` / `FeatureCard.tsx`.
-- Optional: pull more Daniel-Sun **yellow** into the main accent mix (currently scoped to the notebook) if desired.
+- Résumé PDF: `public/resume/Md-Danish-Resume.pdf` is wired via `PORTFOLIO_CONFIG.resumePdfPath` — refresh the PDF when experience changes.
 - Avatar likeness is hand-built SVG (`Avatar3D.tsx`) — tweak hair/skin/shirt to taste.
+- First blog post is still pending (`POSTS[]` empty → `/blog` shows "coming soon"). When publishing, use an ASCII monogram glyph (no emoji), per the 2026-09 no-emoji rule.
 
 ---
 
@@ -209,4 +212,4 @@ There is **no test suite**; verify visually with headless Chrome via `playwright
 1. `npm install` then `npm run dev`.
 2. Make changes; keep `npm run build` green (stop dev before building).
 3. Verify visually with the playwright-core screenshot pattern (§6), reducedMotion for layout, motion frames for animations.
-4. Single source of project data is `lib/projects.ts`. Palette is `globals.css :root`. Section rhythm is `Section.tsx` + `Divider.tsx`.
+4. Single source of project data is `config/portfolio.ts` (`PORTFOLIO_CONFIG.projects`; `lib/projects.ts` re-exports). Palette is `PALETTE.md` → `globals.css :root`. Section rhythm is `Section.tsx` + `Divider.tsx`. Never commit until the user says so.

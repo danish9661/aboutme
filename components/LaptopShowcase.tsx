@@ -151,6 +151,14 @@ export default function LaptopShowcase() {
     }
   }, [view]);
 
+  // Guard: `open <id>` with a stale id (e.g. removed `stm32-bluepill-emu`)
+  // falls back to cli instead of a blank project window.
+  useEffect(() => {
+    if (view === "project" && activeId && !PROJECTS_BY_ID[activeId]) {
+      setView("cli");
+    }
+  }, [view, activeId]);
+
   const openProject = useCallback((id: string) => {
     setActiveId(id);
     setView("project");
@@ -805,7 +813,7 @@ export default function LaptopShowcase() {
                       className={`flex-1 overflow-y-auto no-scrollbar px-4 py-4 text-[13px] leading-relaxed transition-all duration-200 sm:text-[14px] ${activeFont}`}
                     >
                       <p className="text-[#BCAEE3]">
-                        DanishOS v2.4 (x86_64-wasm) · {PROJECTS.length} systems &amp; emulator builds.
+                        DanishOS v2.4 (x86_64-wasm) · {PROJECTS.length} projects — org flagship, emulator fleet &amp; security.
                       </p>
                       <p className="mt-1 text-[#8A7BB8]">
                         # Quick commands: <code className="text-accent-bright">ls</code> · <code className="text-accent-bright">neofetch</code> · <code className="text-accent-bright">stats</code> · <code className="text-accent-bright">emu</code>
@@ -955,6 +963,7 @@ export default function LaptopShowcase() {
                         <button
                           type="button"
                           onClick={() => setView("cli")}
+                          autoFocus
                           className="inline-flex items-center gap-2 rounded-full border border-term-line px-4 py-2 font-mono text-[13px] text-[#BCAEE3] transition-colors hover:border-accent-bright hover:text-white"
                         >
                           ← back to terminal
@@ -1435,18 +1444,19 @@ function HomeScreen({
         {PORTFOLIO_CONFIG.terminal.osName}
       </span>
       <h3 className="mt-3 text-[30px] font-semibold tracking-tightest sm:text-[40px]">
-        {PROJECTS.length} systems &amp; emulator builds.
+        {PROJECTS.length} projects — org flagship, emulator fleet &amp; security.
       </h3>
 
-      <div className="mt-6 flex max-w-lg flex-wrap items-center justify-center gap-2">
+      <div className="mt-6 flex max-h-44 w-full max-w-lg flex-wrap items-center justify-center gap-2 overflow-y-auto px-1 py-1">
         {PROJECTS.map((p) => (
           <button
             key={p.id}
             type="button"
             onClick={() => onOpen(p.id)}
-            className="rounded-full bg-white/15 px-3 py-1.5 font-mono text-[12px] text-white backdrop-blur transition-colors hover:bg-white/30"
+            title={p.title}
+            className="max-w-full truncate rounded-full bg-white/15 px-3 py-1.5 font-mono text-[12px] text-white backdrop-blur transition-colors hover:bg-white/30"
           >
-            {p.title}
+            {p.glyph} · {p.title}
           </button>
         ))}
       </div>

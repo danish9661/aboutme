@@ -5,6 +5,7 @@ import { Eyebrow } from "@/components/Section";
 import Button from "@/components/Button";
 import HeadingAnchors from "@/components/blog/HeadingAnchors";
 import TableOfContents from "@/components/blog/TableOfContents";
+import PrintButton from "@/components/blog/PrintButton";
 import {
   POSTS_BY_SLUG,
   POST_ACCENTS,
@@ -196,10 +197,16 @@ export default function PostLayout({
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Button href="mailto:9661346164h@gmail.com">Email me</Button>
+          <PrintButton pdfHref={`/blog/${slug}/STM32F1-Technical-Manual.pdf`} />
+          <PrintButton />
           <Button href="/blog" variant="outline">
             More posts
           </Button>
         </div>
+        <p className="mt-4 font-mono text-[11px] leading-relaxed text-ink-3">
+          Download PDF saves the full technical manual. Print page gives you
+          this article as a clean single-column PDF.
+        </p>
       </footer>
     </article>
   );

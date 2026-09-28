@@ -35,21 +35,53 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   const detailsId = `project-details-${project.id}`;
   const isInternal = project.link?.href.startsWith("/") ?? false;
   const reduce = useReducedMotion();
+  const openerRef = useRef<HTMLElement | null>(null);
 
-  const openDialog = useCallback(() => setOpen(true), []);
+  const openDialog = useCallback(() => {
+    openerRef.current = document.activeElement as HTMLElement | null;
+    setOpen(true);
+  }, []);
   const closeDialog = useCallback(() => setOpen(false), []);
 
-  // Escape closes; body scroll locks while the floating card is open.
+  // Escape closes; body scroll locks while the floating card is open;
+  // focus returns to the card that opened it.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeDialog();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeDialog();
+      }
+      // Minimal focus trap: keep Tab cycling inside the dialog.
+      if (e.key === "Tab") {
+        const root = document.getElementById(detailsId);
+        const dialog = root?.querySelector('[role="dialog"]');
+        const scope = (dialog ?? root) as HTMLElement | null;
+        if (!scope) return;
+        const focusables = scope.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      openerRef.current?.focus?.();
+      openerRef.current = null;
     };
-  }, [open, closeDialog]);
+  }, [open, closeDialog, detailsId]);
 
   return (
     <>

@@ -50,8 +50,8 @@ export default function BlogIndex() {
             Notes from the build.
           </h1>
         <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink-2">
-          Applied ML, healthcare biosignals, shipping SaaS — written up the way
-          I actually figured it out.
+          Emulators, firmware, and low-level systems — written up the way I
+          actually figured them out.
         </p>
       </header>
 

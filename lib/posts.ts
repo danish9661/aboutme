@@ -39,7 +39,18 @@ export interface PostData {
  *   glyph: "ML",
  * }
  */
-export const POSTS: PostData[] = [];
+export const POSTS: PostData[] = [
+  {
+    slug: "stm32f1-emulator-done",
+    title: "I built a Blue Pill emulator that runs real firmware. It is done.",
+    excerpt:
+      "A full STM32F103 system in one WASM module: native Rust Cortex-M3, 41 modeled peripherals, 772 checks, 39/39 real-firmware proofs, ~70M IPS. Why I built it, how it works, and what done actually meant.",
+    date: "2026-09-27",
+    readingTime: "8 min",
+    tags: ["Emulators", "STM32", "WASM", "Rust"],
+    glyph: "F1",
+  },
+];
 
 /** Newest first. */
 export const SORTED_POSTS: PostData[] = [...POSTS].sort((a, b) =>

@@ -128,6 +128,7 @@ export const PORTFOLIO_CONFIG = {
         "RISC-V ESP32 emulator extending rv32emu with per-chip SoC models (memory maps, ROM hooks, SYSTIMER, UART, GPIO, SPI flash cache, PLIC/INTC/CLIC). One binary serves C3, C6, H2 and P4/P4-SMP with runtime chip selection.",
       chips: ["C", "WASM", "RISC-V", "ESP32-C3/C6/H2/P4"],
       link: { href: "https://github.com/danish9661/esp-rv32-in-C", label: "View Source Code →", external: true },
+      sourceUrl: "https://github.com/danish9661/esp-rv32-in-C",
     },
     {
       id: "8086emu",
@@ -249,11 +250,11 @@ export const PORTFOLIO_CONFIG = {
    |||||
   [=====]`,
       os: "DanishOS v2.4 (x86_64 / RV32 WASM)",
-      host: "OpenHW Studio & Unicorn Simulator",
-      kernel: "WebAssembly JIT Core",
+      host: "OpenHW Studio · 12-project emulator fleet",
+      kernel: "WebAssembly Engine Core",
       commits: "550+ @ OpenHW Studio (FOSSEE, IIT Bombay)",
       languages: "C, C++, Rust, TypeScript, Python, ASM",
-      hardware: "STM32, ESP32-S3, RP2040, FIDO2/HID",
+      hardware: "STM32, ESP32/S3, RP2040/2350, nRF52, RA4M1, x86",
     },
   },
 } as const;

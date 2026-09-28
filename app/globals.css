@@ -148,6 +148,39 @@
   }
 }
 
+/* ─── Print → PDF (blog posts) ────────────────────────────────────
+   window.print() on a post page produces a clean single-column PDF:
+   chrome (header/nav/footer/TOC/decor) hidden, ink on white, links
+   underlined. Browser default header/footer (URL, date) stay on. */
+@media print {
+  header,
+  footer,
+  nav[aria-label="On this page"],
+  nav[aria-label="More posts"],
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    background-image: none !important;
+    color: #000 !important;
+  }
+  article {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .prose-blog {
+    max-width: 100% !important;
+    color: #000 !important;
+  }
+  .prose-blog a {
+    color: #000 !important;
+  }
+  a {
+    text-decoration: underline;
+  }
+}
+
 /* ─── Utilities ─────────────────────────────────────────────────── */
 @layer utilities {
   /* Signature ramp — reserved for the primary CTA + laptop home screen */
