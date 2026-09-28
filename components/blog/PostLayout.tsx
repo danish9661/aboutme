@@ -197,7 +197,11 @@ export default function PostLayout({
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Button href="mailto:9661346164h@gmail.com">Email me</Button>
-          <PrintButton pdfHref={`/blog/${slug}/STM32F1-Technical-Manual.pdf`} />
+          <PrintButton
+            pdfHref={`${
+              process.env.NEXT_PUBLIC_BASE_PATH || ""
+            }/blog/${slug}/STM32F1-Technical-Manual.pdf`}
+          />
           <PrintButton />
           <Button href="/blog" variant="outline">
             More posts

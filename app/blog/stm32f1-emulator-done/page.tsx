@@ -216,7 +216,11 @@ export default function Post() {
         A screen recording beats a thousand words here. Video first, then
         stills — arrows or ←/→ keys move between them. The full register
         reference lives in the{" "}
-        <a href="/blog/stm32f1-emulator-done/STM32F1-Technical-Manual.pdf">
+        <a
+          href={`${
+            process.env.NEXT_PUBLIC_BASE_PATH || ""
+          }/blog/stm32f1-emulator-done/STM32F1-Technical-Manual.pdf`}
+        >
           technical manual (PDF)
         </a>
         .

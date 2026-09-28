@@ -13,6 +13,13 @@ export interface MediaItem {
   poster?: string;
 }
 
+/** Prefix public paths with the deploy basePath (e.g. /aboutme on Pages). */
+function withBase(href: string): string {
+  const bp = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  if (!href.startsWith("/") || !bp || href.startsWith(bp)) return href;
+  return `${bp}${href}`;
+}
+
 /**
  * Blog media carousel — one slide at a time with prev/next arrows.
  *
@@ -86,8 +93,8 @@ export default function MediaCarousel({ items }: { items: MediaItem[] }) {
         ) : item.type === "video" ? (
           <video
             key={item.src}
-            src={item.src}
-            poster={item.poster}
+            src={withBase(item.src)}
+            poster={item.poster ? withBase(item.poster) : undefined}
             controls
             playsInline
             preload="metadata"
@@ -101,7 +108,7 @@ export default function MediaCarousel({ items }: { items: MediaItem[] }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             key={item.src}
-            src={item.src}
+            src={withBase(item.src)}
             alt={item.caption}
             loading="lazy"
             className="max-h-[70vh] w-full bg-black object-contain"

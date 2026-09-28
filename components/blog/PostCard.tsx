@@ -7,12 +7,19 @@ import {
   type PostData,
 } from "@/lib/posts";
 
+/** Public path with the deploy basePath (e.g. /aboutme on Pages). */
+function withBase(href: string): string {
+  const bp = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  if (!href.startsWith("/") || !bp || href.startsWith(bp)) return href;
+  return `${bp}${href}`;
+}
+
 /** Manual-PDF action. Rendered OUTSIDE the post link (see below) so there
  * is no nested interactive element — valid HTML, clean keyboard order. */
 function CardPdfLink({ slug }: { slug: string }) {
   return (
     <a
-      href={`/blog/${slug}/STM32F1-Technical-Manual.pdf`}
+      href={withBase(`/blog/${slug}/STM32F1-Technical-Manual.pdf`)}
       download
       className="font-mono text-[11px] text-ink-3 underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent"
     >
